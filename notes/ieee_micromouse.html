@@ -1,0 +1,27 @@
+<h2>Micromouse</h2> 
+
+<h3>Table of Contents</h3> 
+<ul> 
+  <li><a href="#pcb-design">1. PCB Design</a></li> 
+</ul> 
+
+<section id="pcb-design">
+<h3>1. PCB Design</h3> 
+
+<img src="../photos/notes/micromouse/pcbDesign.png" alt="Micromouse PCB Design without ground pour." style="width: 300px">
+<img src="../photos/notes/micromouse/pcbDesignGroundPour.png" alt="Micromouse PCB Design with ground pour." style="width: 300px">
+
+<p>I used KiCad to create a Micromouse PCB Design with 2 ground planes and an STM32 microcontroller on top.<br>size: 100 mm by 100 mm.</p>
+
+<p>design choices:</p>
+<ul>
+  <li>sectioned off different areas for power supply, motor drivers, and transmitter/receiver.</li>
+  <li>routed traces close together for components along the same node.</li>
+  <li>routed traces far apart for sensitive signals to prevent crosstalk.</li>
+  <li>ground vias were added for fixing islands.</li>
+  <li>placed motors close together for faster rotation.</li>
+</ul> 
+</section>
+
+<p>Author: Ashley Pock<br>Created: 11/23/2026 Mon<br>Last Modified: 11/23/2026 Mon</p>
+
