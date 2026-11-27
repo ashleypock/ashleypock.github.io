@@ -2,12 +2,61 @@
 
 <h3>Table of Contents</h3> 
 <ul> 
-  <li><a href="#lm317-voltage-regulator">1. LM317 Power Supply Voltage Regulator</a></li> 
-  <li><a href="#spider-bot">2. Zotbotics Spider Bot</a></li> 
+  <li><a href="#spider-bot">1. Zotbotics Spider Bot</a></li> 
+  <li><a href="#risc-v-processor">2. Single Cycle RISC-V Processor</a></li>
+  <li><a href="#lm317-voltage-regulator">3. LM317 Power Supply Voltage Regulator</a></li> 
 </ul> 
 
+<section id="#spider-bot">
+<h3>1. Zotbotics Spider Bot</h3> 
+
+<p>during my second year, I built a spider bot during winter quarter.</p> 
+
+<ul> 
+  <li>3D printed the legs and body using Bambu Studio and PLA filament.<br> 
+    since the holes on the legs weren't perfectly circular, I rotated a knife to<br> 
+    round them out. the metal on the screws came off easily, so there were a few<br> 
+    times where I used snips to screw the servos onto the legs and body.</li>
+  <li>soldered buck converters and stripped wiring.<br> 
+    one of my buck converters wasn't functioningly properly after turning the<br> 
+    potentiometer a bit. I hooked up an extra buck converter to a multimeter,<br> 
+    realizing that the potentiometer simply needed to be turned a significant amount<br> 
+    for it to fully step down.</li> 
+  <li>flashed firmware onto arduino nano.<br>
+    I was able to get the bot to perform position reset and forward movement. 
+  </li>
+</ul>
+
+<p> 
+here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github</a>, some photos, and a video: 
+</p>
+
+<img src="photos/projects/spider_bot/botTopView.jpg" alt="top view of spider bot." style="width: 300px"> 
+<img src="photos/projects/spider_bot/botFrontView.jpg" alt="front view of spider bot." style="width: 300px"> 
+<br>
+<video width="400" controls controlsList="nodownload" oncontextmenu="return false;"><source src="photos\projects\spider_bot\botForwardMovement.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+
+</section>
+
+<section id="#risc-v-processor"> 
+<h3>2. Single Cycle RISC-V Processor</h3> 
+
+<p>for EECS 31L (introduction to digital logic laboratory), I was required to implement a single cycle RISC-V processor.</p> 
+
+<ul>
+  <li>verified logic and submodule connectivity for different components (ALU, memory, and datapath)<br> 
+    by developing and executing testbenches in Vivado.</li> 
+  <li>learned about RISC-V instruction sets, memory allocation, and reading schematics while<br> 
+    assisting peers with reviewing code during lab and on online discussion boards.</li> 
+</ul>
+
+<p>here is the <a href="https://github.com/ashleypock/risc-v-processor-testbenches">github</a> to a few testbenches
+  I wrote for some of the modules.</p>
+
+</section>
+
 <section id="#lm317-voltage-regulator">
-<h3>1. LM317 Power Supply Voltage Regulator</h3> 
+<h3>3. LM317 Power Supply Voltage Regulator</h3> 
 
 <p>during my first year, I soldered and constructed these power supplies over Thanksgiving and Winter break. <br>
   my mentor showed me the schematic and I asked clarifying questions about the different components. <br>
@@ -45,35 +94,4 @@ bottom right: one is used to power a multimeter. the other is used to power a 55
 </p>
 </section>
 
-<section id="#spider-bot">
-<h3>2. Zotbotics Spider Bot</h3> 
-
-<p>during my second year, I built a spider bot during winter quarter.</p> 
-
-<ul> 
-  <li>3D printed the legs and body using Bambu Studio and PLA filament.<br> 
-    since the holes on the legs weren't perfectly circular, I rotated a knife to<br> 
-    round them out. the metal on the screws came off easily, so there were a few<br> 
-    times where I used snips to screw the servos onto the legs and body.</li>
-  <li>soldered buck converters and stripped wiring.<br> 
-    one of my buck converters wasn't functioningly properly after turning the<br> 
-    potentiometer a bit. I hooked up an extra buck converter to a multimeter,<br> 
-    realizing that the potentiometer simply needed to be turned a significant amount<br> 
-    for it to fully step down.</li> 
-  <li>flashed firmware onto arduino nano.<br>
-    I was able to get the bot to perform position reset and forward movement. 
-  </li>
-</ul>
-
-<p> 
-here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github</a>, some photos, and a video: 
-</p>
-
-<img src="photos/projects/spider_bot/botTopView.jpg" alt="top view of spider bot." style="width: 300px"> 
-<img src="photos/projects/spider_bot/botFrontView.jpg" alt="front view of spider bot." style="width: 300px"> 
-<br>
-<video width="400" controls controlsList="nodownload" oncontextmenu="return false;"><source src="photos\projects\spider_bot\botForwardMovement.mp4" type="video/mp4">Your browser does not support the video tag.</video>
-
-</section>
-
-<p>Author: Ashley Pock<br>Created: 07/31/2025 Thu<br>Last Modified: 11/26/2026 Thurs</p>
+<p>Author: Ashley Pock<br>Created: 07/31/2025 Thu<br>Last Modified: 11/27/2026 Fri</p>
