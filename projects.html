@@ -3,11 +3,12 @@
 <h3>Table of Contents</h3> 
 <ul> 
   <li><a href="#spider-bot">1. Zotbotics Spider Bot</a></li> 
-  <li><a href="#risc-v-processor">2. Single Cycle RISC-V Processor</a></li>
-  <li><a href="#lm317-voltage-regulator">3. LM317 Power Supply Voltage Regulator</a></li> 
+  <li><a href="#esw-hydrology">2. ESW Hydrology</a></li>
+  <li><a href="#risc-v-processor">3. Single Cycle RISC-V Processor</a></li>
+  <li><a href="#lm317-voltage-regulator">4. LM317 Power Supply Voltage Regulator</a></li> 
 </ul> 
 
-<section id="#spider-bot">
+<section id="spider-bot">
 <h3>1. Zotbotics Spider Bot</h3> 
 
 <p>during my second year, I built a spider bot during winter quarter.</p> 
@@ -23,8 +24,7 @@
     realizing that the potentiometer simply needed to be turned a significant amount<br> 
     for it to fully step down.</li> 
   <li>flashed firmware onto arduino nano.<br>
-    I was able to get the bot to perform position reset and forward movement. 
-  </li>
+    I was able to get the bot to perform position reset and forward movement. </li>
 </ul>
 
 <p> 
@@ -38,8 +38,30 @@ here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github<
 
 </section>
 
-<section id="#risc-v-processor"> 
-<h3>2. Single Cycle RISC-V Processor</h3> 
+<section id="esw-hydrology"> 
+<h3>2. ESW Hydrology</h3>
+
+<p>during my second year, I joined ESW Hydrology Project, where my team and I<br>
+  wrote code for an ESP32 to interact with a water flow sensor.</p> 
+
+<ul>
+  <li><b>interrupt service routine (ISR)</b> = a subroutine that is triggered by a specific event. <br> 
+  a basic example is an if statement that executes a specific function if the condition is met. </li>
+  <li><b>volatile</b> = prevents optimized reads and writes to a variable, forcing main memory access<br> 
+  so that any updates to that variable can be seen in all contexts.</li> 
+  <li><b>IRAM_ATTR</b> = allows stored compiled code to be read from internal RAM rather than flash memory, <br>
+  which is important when executing critically timed functions (ISRs) instantaneously.</li> 
+  <li><b>baud rate</b> = number of signal changes (bits) per second in a communication channel.</li> 
+  <li><b>millis()</b> = retrieves the current number of milliseconds that has passed since the <br>
+  microcontroller started running the program.</li>
+</ul>
+
+<p>here is the <a href="https://github.com/ashleypock/esw-hydrology">github</a> to the source code and pinout diagram.</p>
+
+</section>
+
+<section id="risc-v-processor"> 
+<h3>3. Single Cycle RISC-V Processor</h3> 
 
 <p>for EECS 31L (introduction to digital logic laboratory), I was required to implement a single cycle RISC-V processor.</p> 
 
@@ -55,8 +77,8 @@ here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github<
 
 </section>
 
-<section id="#lm317-voltage-regulator">
-<h3>3. LM317 Power Supply Voltage Regulator</h3> 
+<section id="lm317-voltage-regulator">
+<h3>4. LM317 Power Supply Voltage Regulator</h3> 
 
 <p>during my first year, I soldered and constructed these power supplies over Thanksgiving and Winter break. <br>
   my mentor showed me the schematic and I asked clarifying questions about the different components. <br>
