@@ -4,8 +4,9 @@
 <ul> 
   <li><a href="#spider-bot">1. Zotbotics Spider Bot</a></li> 
   <li><a href="#esw-hydrology">2. ESW Hydrology</a></li>
-  <li><a href="#risc-v-processor">3. Single Cycle RISC-V Processor</a></li>
-  <li><a href="#lm317-voltage-regulator">4. LM317 Power Supply Voltage Regulator</a></li> 
+  <li><a href="#radio">3. Radio</a></li>
+  <li><a href="#risc-v-processor">4. Single Cycle RISC-V Processor</a></li>
+  <li><a href="#lm317-voltage-regulator">5. LM317 Power Supply Voltage Regulator</a></li> 
 </ul> 
 
 <section id="spider-bot">
@@ -60,8 +61,36 @@ here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github<
 
 </section>
 
+<section id="radio">
+<h3>3. Radio</h3> 
+
+<p>during my second year, I soldered and constructed a radio over Winter break.</p> 
+
+<ul>
+  <li><b>TDA7088T (U1)</b> = integrated circuit (IC) that takes its 70kHz intermediate frequency (incoming radio frequency - internal oscillator's frequency), locks onto it <br>
+    (also known as frequency-locked loop or FLL), and separates the audio signal from other noise. FLL is similar to phase-locked loop (PLL), <br>
+    which consists of a phase detector, low-pass filter, and a voltage-controlled oscillator (VCO). </li>
+  <li><b>LM386 (U2)</b> = chip that boosts the power of the audio signal.</li>
+  <li>red LED, diode, and resistor (R1) = voltage regulator that steps down from 9V to 3V to prevent the tuner chip from burning. <br>
+    once the voltage reaches its threshold, the diode allows current to flow freely, acting as a voltage regulator. </li>
+  <li><b>scan (s) and reset (r) buttons</b> = scan sweeps upward through frequency modulation (FM) band until it locks onto another strong frequency.<br>
+    reset drops the tuner back down to the lowest frequency to start over. FM refers to the change in frequency to encode audio data. </li>
+  <li><b>volume knob</b> = variable resistor with mechanical switch that switches radio on, inputs 9V to the board, and allows for volume control. </li>
+</ul>
+
+<p>
+here are a few photos and a video:
+</p>
+
+<img src="photos/projects/radio/radioFrontView.JPG" alt="front view of radio." style="width: 300px"> 
+<img src="photos/projects/radio/radioBackView.JPG" alt="back view of radio." style="width: 300px"> 
+<br>
+<video width="400" controls controlsList="nodownload" oncontextmenu="return false;"><source src="photos\projects\radio\radio.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+
+</section>
+
 <section id="risc-v-processor"> 
-<h3>3. Single Cycle RISC-V Processor</h3> 
+<h3>4. Single Cycle RISC-V Processor</h3> 
 
 <p>for EECS 31L (introduction to digital logic laboratory), I was required to implement a single cycle RISC-V processor.</p> 
 
@@ -78,7 +107,7 @@ here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github<
 </section>
 
 <section id="lm317-voltage-regulator">
-<h3>4. LM317 Power Supply Voltage Regulator</h3> 
+<h3>5. LM317 Power Supply Voltage Regulator</h3> 
 
 <p>during my first year, I soldered and constructed these power supplies over Thanksgiving and Winter break. <br>
   my mentor showed me the schematic and I asked clarifying questions about the different components. <br>
@@ -105,11 +134,11 @@ here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github<
 here are some photos: 
 </p>
 
-<img src="photos/projects/powersupply/powersupplypcb.jpg" alt="top view of pcb power supply." style="width: 300px"> 
-<img src="photos/projects/powersupply/solderingpowersupply.jpg" alt="bottom view of pcb power supply." style="width: 300px"> 
+<img src="photos/projects/power_supply/powersupplypcb.jpg" alt="top view of pcb power supply." style="width: 300px"> 
+<img src="photos/projects/power_supply/solderingpowersupply.jpg" alt="bottom view of pcb power supply." style="width: 300px"> 
 <br>
-<img src="photos/projects/powersupply/yellowled.jpg" alt="power supply used to light up led." style="width: 300px"> 
-<img src="photos/projects/powersupply/powersupplies2.jpg" alt="2 power supplies side by side." style="width: 300px"> 
+<img src="photos/projects/power_supply/yellowled.jpg" alt="power supply used to light up led." style="width: 300px"> 
+<img src="photos/projects/power_supply/powersupplies2.jpg" alt="2 power supplies side by side." style="width: 300px"> 
 <p>
 bottom left: used to light up a yellow led. <br>
 bottom right: one is used to power a multimeter. the other is used to power a 555 piano. 
