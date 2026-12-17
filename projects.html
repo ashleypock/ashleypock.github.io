@@ -46,15 +46,9 @@ here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github<
   wrote code for an ESP32 to interact with a water flow sensor.</p> 
 
 <ul>
-  <li><b>interrupt service routine (ISR)</b> = a subroutine that is triggered by a specific event. <br> 
-  a basic example is an if statement that executes a specific function if the condition is met. </li>
-  <li><b>volatile</b> = prevents optimized reads and writes to a variable, forcing main memory access<br> 
-  so that any updates to that variable can be seen in all contexts.</li> 
-  <li><b>IRAM_ATTR</b> = allows stored compiled code to be read from internal RAM rather than flash memory, <br>
-  which is important when executing critically timed functions (ISRs) instantaneously.</li> 
-  <li><b>baud rate</b> = number of signal changes (bits) per second in a communication channel.</li> 
-  <li><b>millis()</b> = retrieves the current number of milliseconds that has passed since the <br>
-  microcontroller started running the program.</li>
+  <li>used <code>IRAM_ATTR</code> for an interrupt service routine (ISR) to guarantee instantaneous writes to memory for accurate flow rate.</li> 
+  <li><code>volatile</code> and <code>millis()</code> were included to reliably share ISR updates with the main loop without blocking the program.</li>
+  <li>the flow rate was computed by dividing the amount of liters by the elapsed time period.</li>
 </ul>
 
 <p>here is the <a href="https://github.com/ashleypock/esw-hydrology">github</a> to the source code and pinout diagram.</p>
@@ -67,15 +61,18 @@ here is the <a href="https://github.com/ashleypock/zotbotics-spider-bot">github<
 <p>during my second year, I soldered and constructed a radio over Winter break.</p> 
 
 <ul>
-  <li><b>TDA7088T (U1)</b> = integrated circuit (IC) that takes its 70kHz intermediate frequency (incoming radio frequency - internal oscillator's frequency), locks onto it <br>
-    (also known as frequency-locked loop or FLL), and separates the audio signal from other noise. FLL is similar to phase-locked loop (PLL), <br>
-    which consists of a phase detector, low-pass filter, and a voltage-controlled oscillator (VCO). </li>
-  <li><b>LM386 (U2)</b> = chip that boosts the power of the audio signal.</li>
-  <li><b>red LED, diode, and resistor (R1)</b> = voltage regulator that steps down from 9V to 3V to prevent the tuner chip from burning. <br>
+  <li>centralizes around a <b>TDA7088T (U1)</b>, which is an integrated circuit (IC) that takes its 70kHz intermediate frequency <br>
+    (incoming radio frequency - internal oscillator's frequency), locks onto it (also known as frequency-locked loop or FLL), <br>
+    and separates the audio signal from other noise. FLL is similar to phase-locked loop (PLL), which consists of a phase <br>
+    detector, low-pass filter, and a voltage-controlled oscillator (VCO). </li>
+  <li>uses an <b>LM386 (U2)</b> to boost the power of the audio signal.</li>
+  <li>includes a voltage regulator to step down from 9V to 3V to prevent the tuner chip from burning. <br>
     once the voltage reaches its threshold, the diode allows current to flow freely, acting as a voltage regulator. </li>
-  <li><b>scan (s) and reset (r) buttons</b> = scan sweeps upward through frequency modulation (FM) band until it locks onto another strong frequency.<br>
-    reset drops the tuner back down to the lowest frequency to start over. FM refers to the change in frequency to encode audio data. </li>
-  <li><b>volume knob</b> = variable resistor with mechanical switch that switches radio on, inputs 9V to the board, and allows for volume control. </li>
+  <li>the scan button (s) sweeps upward through frequency modulation (FM) band until it locks onto another strong frequency.<br>
+    the reset button (r) drops the tuner back down to the lowest frequency to start over. FM refers to the <br>
+    change in frequency to encode audio data. </li>
+  <li>features a variable resistor with mechanical switch turns the radio on, inputs 9V to the board, and <br>
+    allows for volume control. </li>
 </ul>
 
 <p>
@@ -114,20 +111,20 @@ here are a few photos and a video:
   it was a fun experience and I'm grateful for my mentor's teaching and guidance. :D</p> 
   
 <ul> 
-  <li><b>LM317</b> = voltage regulator used to maintain the output voltage. <br>
+  <li>incorporated an <b>LM317</b>, which is a voltage regulator used to maintain the output voltage. <br>
     a heatsink was screwed onto it to help dissipate heat.</li> 
-  <li><b>transformer</b> = used to change AC voltage levels. <br> 
+  <li>used a transformer to change AC voltage levels. <br> 
     step-up increases voltage level, while step-down decreases voltage level. <br> 
     for example, a phone charging brick contains a transformer to convert from high to low voltage.</li>
-  <li><b>bridge rectifier</b> = 4 rectifiers used to convert AC into pulsating DC current.<br> 
+  <li>included a bridge rectifier, which consists of 4 rectifiers used to convert AC into pulsating DC current.<br> 
     rectifier diodes only allow current to flow in one direction.</li> 
-  <li><b>capacitors</b> = used to store electrical energy. <br> 
+  <li>utilized capacitors, which are responsible for storing electrical energy. <br> 
     they're used to filter/reduce noise from miniscule changes in voltage. <br> 
     in this case, they smooth out the pulsating DC current from the bridge rectifier.</li> 
-  <li><b>knob</b> = allows user to adjust output voltage. <br> 
+  <li>featured a knob, allowing the user to adjust the output voltage. <br> 
     connected to a potentiometer (variable resistor) within a voltage divider configuration<br> 
     allowing the voltage to scale up or down mathematically.</li> 
-  <li><b>digital display</b> = used to view output voltage value between 1.25V and 12V.</li>
+  <li>soldered a digital display for viewing output voltage value between 1.25V and 12V.</li>
 </ul>
 
 <p> 
