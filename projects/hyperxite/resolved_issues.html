@@ -1,0 +1,85 @@
+<h2>Resolved Issues</h2> 
+
+<p>In previous clubs/organizations, I've noticed a lack of proper knowledge transfer. The only way I'm able to gain the information <br>
+  experienced engineers know is by asking them a lot of questions. I don't want others to go through those issues, so this page <br>
+  will be dedicated to all the times the team and I have had to collaborate in order to troubleshoot problems that arise.</p>
+
+<h3>Table of Contents</h3> 
+<ul> 
+  <li><a href="#vga-connector">1. VGA Connector</a></li> 
+  <li><a href="#encoder-testing">2. Encoder Testing</a></li>
+  <li><a href="#throttle-input-testing">3. Throttle Input Testing</a></li>
+</ul> 
+
+<section id="vga-connector">
+<h3>1. VGA Connector</h3> 
+
+<p>Date: 10/29/2026</p>
+
+<p>Recently, we started propulsion integration testing. My teammates and I tried to get the battery management system (BMS) up and <br>
+  running, but the connection failed when we tried connecting to our computer.</p> 
+
+<img src="../photos/resolved_issues/bms_connection_failed.png" alt="Failed BMS Connection" style="width: 500px; max-width: 100%; height: auto;">
+
+<p><b>Our Current Layout:</b></p> 
+<ul> 
+  <li>The power supply was set to 12V and 0.2 Amps.</li> 
+  <li>Power (red) and Ground (black) from the power supply were clipped onto the blue and white wires on the BMS, respectively.</li> 
+  <li>The battery packs were disconnected from the BMS since they were not necessary for the connection.</li> 
+  <li>The LED indicator on the BMS was red, which typically means there are errors, but it's still possible to connect despite that.</li> 
+  <li>Each time we tried connecting, the CAN adapter would flash red, switch to green for a few moments, then switch back to red.</li> 
+</ul> 
+
+<p><b>Ideas We Tried:</b></p> 
+<ul>
+  <li>We tried all of our computers and all of the baud rates each time we attempted to connect.</li>
+  <li>We tried swapping power supplies, USB cables, and CAN adapters.</li> 
+</ul> 
+
+<p><b>The Solution:</b></p>
+<p>Ultimately, the issue was with our VGA connector (the component that directly hooks up to the CAN adapter). Its Ground wire <br>
+  accidentally got pulled off from the screw terminal connector. To solve this, one of my teammates cut and stripped the Ground <br>
+  wire and I assisted with screwing the wire back into Pin 5 (once we found the proper documentation). If the Power wire ever <br>
+  comes off, it belongs in Pin 3.</p>
+
+<img src="../photos/resolved_issues/vga_connector.webp" alt="VGA connector opened up" style="width: 300px; max-width: 100%; height: auto;">
+
+</section>
+
+<section id="encoder-testing"> 
+<h3>2. Encoder Testing</h3> 
+
+<p>Date: 12/2/2026</p>
+
+<p>Last week, we continued with propulsion integration testing. Following our previous session, I was responsible for writing the <br>
+  test script for the encoder using the STM32CubeIDE/STM32CubeMX. </p> 
+
+<img src="../photos/resolved_issues/encoder_figma.png" alt="Figma Design of Encoder Wiring" style="width: 638px; max-width: 100%; height: auto;">
+<img src="../photos/resolved_issues/encoder_wiring.webp" alt="Encoder Wiring on Breadboard" style="width: 300px; max-width: 100%; height: auto;"><br>
+<video width="400" controls muted controlsList="nodownload" oncontextmenu="return false;"><source src="../photos/resolved_issues/encoder_test.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+
+<p><b>Setup Process and Notes:</b></p> 
+<ul> 
+  <li>I wrote up a step by step testing plan, including wiring between the encoder and STM32. While I was making final modifications <br>
+    to the code and pins, my teammates were able to work in parallel, retrieving the necessary components for the system. </li>
+  <li>Adding <code>-u _printf_float</code> flag is used for properly printing floats onto a serial/terminal output using C print functions.</li>
+  <li>The encoder parameters can be viewed using Live Expressions or the SWV (Serial Wire Viewer) Output.</li>
+  <li>All output parameters: total pulses, distance (in meters), velocity (in meters/second), and revolutions per minutes (RPM).</li>
+  <li>If time permits (or if this test is executed in future years), adding functionality for automatically <br>
+    creating a parameters file onto your computer/SD card would be useful.</li>
+</ul>
+</section>
+
+<section id="throttle-input-testing"> 
+<h3>3. Throttle Input Testing</h3>
+
+<p>Date: 12/4/2026</p> 
+
+<p>The Chief Electrical implemented the throttle driver code. While the code worked, there were complications with the LIM not <br>
+  heating up despite current flowing through it. Overall, it's still a work in progress, and this page will be updated once resolved. </p>
+
+<img src="../photos/resolved_issues/throttle_wiring.webp" alt="Throttle Wiring on Breadboard with STM32" style="width: 300px; max-width: 100%; height: auto;">
+
+</section>
+
+<p>Author: Ashley Pock<br>Created: 11/10/2026 Tues<br>Last Modified: 12/11/2026 Fri</p>
